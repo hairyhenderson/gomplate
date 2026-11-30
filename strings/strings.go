@@ -123,6 +123,9 @@ func CamelCase(in string) string {
 	}
 
 	title := cases.Title(language.Und).String
+	// cases.Title treats '_' as part of a word, so make it a separator first
+	// (otherwise "hello_world" would become "helloworld").
+	in = strings.ReplaceAll(in, "_", " ")
 	s := keepFirstRune(title(conv.ToString(in)), in, title)
 	return nonAlphaNum.ReplaceAllString(s, "")
 }
