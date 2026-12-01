@@ -96,6 +96,8 @@ func TestCaseFuncs(t *testing.T) {
 		{"ßeta test", "ßeta_test", "ßeta-test", "ßetaTest"},
 		{"İstanbul city", "İstanbul_city", "İstanbul-city", "İstanbulCity"},
 		{"ﬀoo bar", "ﬀoo_bar", "ﬀoo-bar", "ﬀooBar"},
+		{"hello_world", "hello_world", "hello-world", "helloWorld"},
+		{"Hello_World_foo", "Hello_world_foo", "Hello-world-foo", "HelloWorldFoo"},
 		{"", "", "", ""},
 		{" \t\n ", "", "", ""},
 		{"!?", "", "", ""},
