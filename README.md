@@ -72,9 +72,6 @@ $ gomplate -d 'cities=env:///CITIES?type=application/yaml' -d 'weather=https://w
                0.0 mm
 ```
 
-Read the documentation at [docs.gomplate.ca][docs-url], and join the discussion
-in [GitHub Discussions][discussions-url]!
-
 _Please report any bugs found in the [issue tracker](https://github.com/hairyhenderson/gomplate/issues/)._
 
 ## License
