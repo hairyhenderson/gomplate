@@ -53,15 +53,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-${{ matrix.goarch }}-go-
       - run: make build GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }}
-      # GitHub's arm64 runners are dropping support for running 32-bit arm
-      # binaries natively, so some fail with "exec format error".
-      - name: Set up QEMU
-        if: matrix.goarch == 'arm'
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          platforms: arm
-          cache-image: false
+      # 32-bit arm is only cross-compiled, because GitHub's arm64 runners no
+      # longer support running 32-bit binaries. The 386 job runs the tests on a
+      # 32-bit platform.
       - run: make test GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }}
+        if: matrix.goarch != 'arm'
       - name: Check schema is up to date
         if: matrix.goarch == 'amd64'
         # CGO_ENABLED=0 matches `make build`, so go run reuses its build cache
@@ -70,6 +66,7 @@ jobs:
           CGO_ENABLED: '0'
         run: make -B schema/gomplate-config.json && git diff --exit-code schema/
       - run: make integration GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }}
+        if: matrix.goarch != 'arm'
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: github.ref == 'refs/heads/main' && steps.go-cache.outputs.cache-hit != 'true'
         with:
