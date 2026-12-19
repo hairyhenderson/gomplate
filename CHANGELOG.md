@@ -1,5 +1,12 @@
 # Change Log
 
+## [5.3.3](https://github.com/hairyhenderson/gomplate/compare/v5.3.2...v5.3.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **build:** build release artifacts correctly with GNU make 4.4 ([#3043](https://github.com/hairyhenderson/gomplate/issues/3043)) ([9d49b87](https://github.com/hairyhenderson/gomplate/commit/9d49b8782830fbdcc29c92cf7276b732e14bade4))
+
 ## [5.3.2](https://github.com/hairyhenderson/gomplate/compare/v5.3.1...v5.3.2) (2026-12-18)
 
 
