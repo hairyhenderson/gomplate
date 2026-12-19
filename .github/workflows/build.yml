@@ -14,7 +14,7 @@ jobs:
   linux-build:
     runs-on: ${{ matrix.runner }}
     container:
-      image: ghcr.io/hairyhenderson/gomplate-ci-build@sha256:1892dc0a3bbe7f36231622f7e590928a497d3815c104dc6374da062b2f778bc4
+      image: ghcr.io/hairyhenderson/gomplate-ci-build@sha256:dbebdeda3b8c29b0b2a00e15fc7aa69c1de95dd4518f56a052a4df91756d8cb2
       # On ubuntu-26.04 runners, Docker's default seccomp profile blocks the
       # socketcall(2) syscall that linux/386 Go binaries use for networking, so
       # every test that opens a socket fails with ENOSYS.
