@@ -53,6 +53,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-${{ matrix.goarch }}-go-
       - run: make build GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }}
+      # GitHub's arm64 runners are dropping support for running 32-bit arm
+      # binaries natively, so some fail with "exec format error".
+      - name: Set up QEMU
+        if: matrix.goarch == 'arm'
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm
+          cache-image: false
       - run: make test GOARCH=${{ matrix.goarch }} GOARM=${{ matrix.goarm }}
       - name: Check schema is up to date
         if: matrix.goarch == 'amd64'
