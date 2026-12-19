@@ -53,13 +53,16 @@ build-x: $(patsubst %,$(PREFIX)/bin/$(PKG_NAME)_%,$(platforms))
 $(PREFIX)/bin/%.zip: $(PREFIX)/bin/%
 	@zip -j $@ $^
 
-$(PREFIX)/bin/$(PKG_NAME)_windows-%.zip: $(PREFIX)/bin/$(PKG_NAME)_windows-%.exe
+# The zip and checksum rules are static pattern rules so that GNU make 4.4+
+# builds the binary first. With plain pattern rules, make 4.4 matches these
+# targets against the catch-all binary rule below instead.
+$(PREFIX)/bin/$(PKG_NAME)_windows-amd64.zip $(PREFIX)/bin/$(PKG_NAME)_windows-386.zip: $(PREFIX)/bin/$(PKG_NAME)_windows-%.zip: $(PREFIX)/bin/$(PKG_NAME)_windows-%.exe
 	@zip -j $@ $^
 
-$(PREFIX)/bin/$(PKG_NAME)_%_checksum_sha256.txt: $(PREFIX)/bin/$(PKG_NAME)_%
+$(patsubst %,$(PREFIX)/bin/$(PKG_NAME)_%_checksum_sha256.txt,$(platforms)): $(PREFIX)/bin/$(PKG_NAME)_%_checksum_sha256.txt: $(PREFIX)/bin/$(PKG_NAME)_%
 	@sha256sum $< > $@
 
-$(PREFIX)/bin/$(PKG_NAME)_%_checksum_sha512.txt: $(PREFIX)/bin/$(PKG_NAME)_%
+$(patsubst %,$(PREFIX)/bin/$(PKG_NAME)_%_checksum_sha512.txt,$(platforms)): $(PREFIX)/bin/$(PKG_NAME)_%_checksum_sha512.txt: $(PREFIX)/bin/$(PKG_NAME)_%
 	@sha512sum $< > $@
 
 $(PREFIX)/bin/checksums.txt: $(PREFIX)/bin/checksums_sha256.txt
