@@ -1,6 +1,6 @@
 (function () {
   // Update this when a new release ships.
-  const LATEST_RELEASE = 'v5.3.1';
+  const LATEST_RELEASE = 'v5.3.2';
 
   function semverLte(a, b) {
     const parse = v => v.replace(/^v/, '').split('.').map(Number);
