@@ -52,4 +52,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: make --keep-going bin/checksums_sha256.txt bin/checksums_sha512.txt bin/gomplate_windows-amd64.zip
+      - run: |
+          version=$(jq -r '.["."]' .release-please-manifest.json)
+          make --keep-going VERSION="$version" \
+            bin/checksums_sha256.txt bin/checksums_sha512.txt bin/gomplate_windows-amd64.zip
