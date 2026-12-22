@@ -27,7 +27,7 @@ require (
 	github.com/hashicorp/vault/api/auth/aws v0.12.0
 	github.com/hashicorp/vault/api/auth/kubernetes v0.12.0
 	github.com/invopop/jsonschema v0.14.0
-	github.com/itchyny/gojq v0.12.20
+	github.com/itchyny/gojq v0.12.21
 	github.com/johannesboyne/gofakes3 v1.4.0
 	github.com/joho/godotenv v1.5.1
 	github.com/lmittmann/tint v1.2.1
