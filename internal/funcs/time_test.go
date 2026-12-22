@@ -63,6 +63,14 @@ func TestParseNum(t *testing.T) {
 	assert.Equal(t, int64(123456), i)
 	assert.Equal(t, int64(789000000), f)
 
+	i, f, _ = parseNum("-1.5")
+	assert.Equal(t, int64(-1), i)
+	assert.Equal(t, int64(-500000000), f)
+
+	i, f, _ = parseNum("-0.5")
+	assert.Equal(t, int64(0), i)
+	assert.Equal(t, int64(-500000000), f)
+
 	_, _, err := parseNum("bogus.9223372036854775807")
 	require.Error(t, err)
 
@@ -79,4 +87,22 @@ func TestParseNum(t *testing.T) {
 	assert.Zero(t, i)
 	assert.Zero(t, f)
 	require.NoError(t, err)
+}
+
+func TestTimeUnixNegativeFractional(t *testing.T) {
+	t.Parallel()
+
+	f := TimeFuncs{}
+
+	tm, err := f.Unix("-1.5")
+	require.NoError(t, err)
+	assert.Equal(t, int64(-1500), tm.UnixMilli())
+
+	tm, err = f.Unix("-0.5")
+	require.NoError(t, err)
+	assert.Equal(t, int64(-500), tm.UnixMilli())
+
+	tm, err = f.Unix("-1.0")
+	require.NoError(t, err)
+	assert.Equal(t, int64(-1000), tm.UnixMilli())
 }
