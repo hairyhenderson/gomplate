@@ -1,5 +1,19 @@
 # Change Log
 
+## [5.3.3](https://github.com/hairyhenderson/gomplate/compare/v5.3.2...v5.3.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **build:** build release artifacts correctly with GNU make 4.4 ([#3043](https://github.com/hairyhenderson/gomplate/issues/3043)) ([9d49b87](https://github.com/hairyhenderson/gomplate/commit/9d49b8782830fbdcc29c92cf7276b732e14bade4))
+* **gomod:** update aws-sdk-go-v2 monorepo ([#3056](https://github.com/hairyhenderson/gomplate/issues/3056)) ([e94a318](https://github.com/hairyhenderson/gomplate/commit/e94a318096fb895ef2be1afaa425f7f17ce67a7a))
+* **gomod:** update aws-sdk-go-v2 monorepo ([#3060](https://github.com/hairyhenderson/gomplate/issues/3060)) ([fe6f4b9](https://github.com/hairyhenderson/gomplate/commit/fe6f4b9f09ca4b3b8a10fd3882460231c0f0eb9c))
+* **gomod:** update module github.com/hairyhenderson/go-fsimpl to v0.5.2 ([#3059](https://github.com/hairyhenderson/gomplate/issues/3059)) ([1abc910](https://github.com/hairyhenderson/gomplate/commit/1abc91088c837c2de6a519a071ae80edaf73f1fa))
+* **gomod:** update module github.com/itchyny/gojq to v0.12.21 ([#3057](https://github.com/hairyhenderson/gomplate/issues/3057)) ([13ab4bc](https://github.com/hairyhenderson/gomplate/commit/13ab4bc2eb1003671c2080b6514358746a29a608))
+* **gomod:** update module github.com/puzpuzpuz/xsync/v4 to v4.5.2 ([#3051](https://github.com/hairyhenderson/gomplate/issues/3051)) ([0d8c891](https://github.com/hairyhenderson/gomplate/commit/0d8c891eda7e230163fb3ca91601bfcdd29a97e7))
+* **gomod:** update module github.com/shopify/ejson to v1.7.1 ([#3053](https://github.com/hairyhenderson/gomplate/issues/3053)) ([8d3fad4](https://github.com/hairyhenderson/gomplate/commit/8d3fad4807c1e3e175da0ee299fa0d4722040422))
+* **strings:** treat underscores as word separators in CamelCase ([#3005](https://github.com/hairyhenderson/gomplate/issues/3005)) ([4812340](https://github.com/hairyhenderson/gomplate/commit/4812340d771de79aacaa100cbd0a0f769e2ee609))
+
 ## [5.3.2](https://github.com/hairyhenderson/gomplate/compare/v5.3.1...v5.3.2) (2026-12-18)
 
 
