@@ -1,6 +1,6 @@
 module github.com/hairyhenderson/gomplate/v5
 
-go 1.26.0
+go 1.27.0
 
 toolchain go1.27.5
 
@@ -22,6 +22,9 @@ require (
 	github.com/hack-pad/hackpadfs v0.2.4
 	github.com/hairyhenderson/go-fsimpl v0.5.2
 	github.com/hairyhenderson/xignore v0.3.3-0.20230403012150-95fe86932830 // iofs-port branch
+	// TODO: replace with gopkg.in/yaml.v3 after https://github.com/go-yaml/yaml/pull/862
+	// is merged
+	github.com/hairyhenderson/yaml v0.0.0-20220618171115-2d35fca545ce
 	github.com/hashicorp/go-sockaddr v1.0.7
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/hashicorp/vault/api/auth/aws v0.12.0
@@ -43,12 +46,8 @@ require (
 	golang.org/x/term v0.49.0
 	golang.org/x/text v0.45.0
 	gotest.tools/v3 v3.5.2
-	k8s.io/client-go v0.37.4
+	k8s.io/client-go v0.38.0
 )
-
-// TODO: replace with gopkg.in/yaml.v3 after https://github.com/go-yaml/yaml/pull/862
-// is merged
-require github.com/hairyhenderson/yaml v0.0.0-20220618171115-2d35fca545ce
 
 require (
 	cel.dev/expr v0.25.3 // indirect
