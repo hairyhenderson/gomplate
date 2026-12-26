@@ -197,7 +197,13 @@ func parseNum(in any) (integral int64, fractional int64, err error) {
 			return integral, 0, err
 		}
 		fractional, err = strconv.ParseInt(padRight(ss[1], "0", 9), 0, 64)
-		return integral, fractional, err
+		if err != nil {
+			return integral, 0, err
+		}
+		if strings.HasPrefix(s, "-") {
+			fractional = -fractional
+		}
+		return integral, fractional, nil
 	}
 	if s, ok := in.(fmt.Stringer); ok {
 		return parseNum(s.String())
