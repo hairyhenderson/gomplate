@@ -277,7 +277,10 @@ func csvParseArgs(args ...string) (in, delim string, hdr []string) {
 		}
 	case 3:
 		delim = args[0]
-		hdr = strings.Split(args[1], delim)
+		hdr = []string{}
+		if args[1] != "" {
+			hdr = strings.Split(args[1], delim)
+		}
 		in = args[2]
 	}
 	return in, delim, hdr
