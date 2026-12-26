@@ -1,5 +1,15 @@
 # Change Log
 
+## [5.3.4](https://github.com/hairyhenderson/gomplate/compare/v5.3.3...v5.3.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* **gomod:** update aws-sdk-go-v2 monorepo ([#3068](https://github.com/hairyhenderson/gomplate/issues/3068)) ([de9db61](https://github.com/hairyhenderson/gomplate/commit/de9db6185cf479f3fadedf9367ab5f15f2e375b8))
+* **gomod:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.356.0 ([#3064](https://github.com/hairyhenderson/gomplate/issues/3064)) ([a8f88a3](https://github.com/hairyhenderson/gomplate/commit/a8f88a3e2bde0469e2e66ca8d09ffe9aabaece56))
+* **gomod:** update module github.com/shopify/ejson to v1.7.2 ([#3069](https://github.com/hairyhenderson/gomplate/issues/3069)) ([13ffcba](https://github.com/hairyhenderson/gomplate/commit/13ffcba9acb0c82f20cc3920acee8b471ff355cc))
+* **gomod:** update module k8s.io/client-go to v0.38.0 ([#3066](https://github.com/hairyhenderson/gomplate/issues/3066)) ([e6ea714](https://github.com/hairyhenderson/gomplate/commit/e6ea714b40bc9e64e90e311e7241e27cde0799bb))
+
 ## [5.3.3](https://github.com/hairyhenderson/gomplate/compare/v5.3.2...v5.3.3) (2026-12-22)
 
 
