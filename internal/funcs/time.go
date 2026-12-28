@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"reflect"
 	"strconv"
 	"strings"
 	gotime "time"
@@ -202,10 +203,11 @@ func parseNum(in any) (integral int64, fractional int64, err error) {
 	if s, ok := in.(fmt.Stringer); ok {
 		return parseNum(s.String())
 	}
-	if i, ok := in.(int); ok {
-		return int64(i), 0, nil
-	}
-	if u, ok := in.(uint64); ok {
+	switch v := reflect.ValueOf(in); v.Kind() {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return v.Int(), 0, nil
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+		u := v.Uint()
 		if u > math.MaxInt64 {
 			return 0, 0, fmt.Errorf("can not parse %d - would overflow int64", u)
 		}
