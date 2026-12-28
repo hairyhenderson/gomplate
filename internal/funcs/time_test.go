@@ -39,6 +39,24 @@ func TestParseNum(t *testing.T) {
 	assert.Equal(t, int64(42), i)
 	assert.Equal(t, int64(0), f)
 
+	// every integer type is accepted, not only int and uint64
+	for _, in := range []any{
+		int8(42), int16(42), int32(42), int64(42),
+		uint(42), uint8(42), uint16(42), uint32(42), uint64(42),
+	} {
+		sec, nsec, err := parseNum(in)
+		require.NoError(t, err, "%T", in)
+		assert.Equal(t, int64(42), sec, "%T", in)
+		assert.Equal(t, int64(0), nsec, "%T", in)
+	}
+
+	i, f, _ = parseNum(int64(-1234567890))
+	assert.Equal(t, int64(-1234567890), i)
+	assert.Equal(t, int64(0), f)
+
+	_, _, err := parseNum(uint64(math.MaxUint64))
+	require.Error(t, err)
+
 	i, f, _ = parseNum(big.NewInt(42))
 	assert.Equal(t, int64(42), i)
 	assert.Equal(t, int64(0), f)
@@ -63,7 +81,7 @@ func TestParseNum(t *testing.T) {
 	assert.Equal(t, int64(123456), i)
 	assert.Equal(t, int64(789000000), f)
 
-	_, _, err := parseNum("bogus.9223372036854775807")
+	_, _, err = parseNum("bogus.9223372036854775807")
 	require.Error(t, err)
 
 	_, _, err = parseNum("bogus")
@@ -79,4 +97,17 @@ func TestParseNum(t *testing.T) {
 	assert.Zero(t, i)
 	assert.Zero(t, f)
 	require.NoError(t, err)
+}
+
+func TestTimeUnix(t *testing.T) {
+	t.Parallel()
+
+	f := TimeFuncs{}
+
+	// int64 is what time.Time's Unix method, conv.ToInt64 and math.Add return
+	for _, in := range []any{1234567890, int64(1234567890), uint32(1234567890), "1234567890"} {
+		tm, err := f.Unix(in)
+		require.NoError(t, err, "%T", in)
+		assert.Equal(t, int64(1234567890), tm.Unix(), "%T", in)
+	}
 }

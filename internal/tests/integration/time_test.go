@@ -39,4 +39,7 @@ func TestTime(t *testing.T) {
 
 	inOutTest(t, `{{ (time.Unix "1234567890").UTC.Format "2006-01-02 15 -0700" }}`,
 		"2009-02-13 23 +0000")
+
+	inOutTest(t, `{{ (time.Unix (math.Add 1234567890 60)).UTC.Format "2006-01-02 15:04 -0700" }}`,
+		"2009-02-13 23:32 +0000")
 }
