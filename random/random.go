@@ -173,6 +173,20 @@ func Number(min, max int64) (int64, error) {
 //
 //nolint:revive
 func Float(min, max float64) (float64, error) {
+	if math.IsNaN(min) || math.IsNaN(max) {
+		return 0, fmt.Errorf("min and max must not be NaN (was %v, %v)", min, max)
+	}
+	if min > max {
+		return 0, fmt.Errorf("min must not be greater than max (was %v, %v)", min, max)
+	}
+
 	//nolint:gosec
-	return min + rand.Float64()*(max-min), nil
+	r := rand.Float64()
+	if spread := max - min; !math.IsInf(spread, 1) {
+		return min + r*spread, nil
+	}
+
+	// The spread overflowed (e.g. min=-MaxFloat64, max=MaxFloat64), so
+	// interpolate between the bounds instead of scaling the spread.
+	return min*(1-r) + max*r, nil
 }
