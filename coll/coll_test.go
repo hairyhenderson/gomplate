@@ -154,6 +154,22 @@ func TestAppend(t *testing.T) {
 	assert.Equal(t, []any{"foo", "bar", "baz"}, out)
 }
 
+func TestAppendDoesNotModifyInput(t *testing.T) {
+	// a slice with spare capacity, like the ones built by JSON/YAML decoding
+	list := make([]any, 3, 8)
+	list[0], list[1], list[2] = 1, 2, 3
+
+	first, err := Append(4, list)
+	require.NoError(t, err)
+	second, err := Append(5, list)
+	require.NoError(t, err)
+
+	assert.Equal(t, []any{1, 2, 3, 4}, first)
+	assert.Equal(t, []any{1, 2, 3, 5}, second)
+	assert.Equal(t, []any{1, 2, 3}, list)
+	assert.Equal(t, []any{1, 2, 3, nil, nil}, list[:5], "backing array must not be written to")
+}
+
 func TestPrepend(t *testing.T) {
 	out, err := Prepend(42, []any{})
 	require.NoError(t, err)
