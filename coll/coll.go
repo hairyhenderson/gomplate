@@ -98,7 +98,10 @@ func Append(v any, list any) ([]any, error) {
 		return nil, err
 	}
 
-	return append(l, v), nil
+	// InterfaceSlice returns the input as-is when it's already a []any, which
+	// may have spare capacity, so copy it to avoid writing into the caller's
+	// backing array
+	return append(slices.Clone(l), v), nil
 }
 
 // Prepend v to the beginning of list. No matter what type of input slice or array list is, a new []any is always returned.
