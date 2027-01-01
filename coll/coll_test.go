@@ -167,7 +167,7 @@ func TestAppendDoesNotModifyInput(t *testing.T) {
 	assert.Equal(t, []any{1, 2, 3, 4}, first)
 	assert.Equal(t, []any{1, 2, 3, 5}, second)
 	assert.Equal(t, []any{1, 2, 3}, list)
-	assert.Equal(t, []any{1, 2, 3, nil, nil}, list[:5], "backing array must not be written to")
+	assert.Equal(t, []any{1, 2, 3, nil, nil, nil, nil, nil}, list[:cap(list)], "backing array must not be written to")
 }
 
 func TestPrepend(t *testing.T) {
