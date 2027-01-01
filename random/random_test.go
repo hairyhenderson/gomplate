@@ -169,6 +169,21 @@ func TestNumber(t *testing.T) {
 func TestFloat(t *testing.T) {
 	t.Parallel()
 
+	_, err := Float(1, 0)
+	require.Error(t, err)
+	_, err = Float(math.NaN(), 1)
+	require.Error(t, err)
+	_, err = Float(0, math.NaN())
+	require.Error(t, err)
+
+	for range 100 {
+		n, err := Float(-math.MaxFloat64, math.MaxFloat64)
+		require.NoError(t, err)
+		require.False(t, math.IsNaN(n) || math.IsInf(n, 0), "Float returned %v", n)
+		require.GreaterOrEqual(t, n, -math.MaxFloat64)
+		require.LessOrEqual(t, n, math.MaxFloat64)
+	}
+
 	testdata := []struct {
 		min, max, expected float64
 		delta              float64
