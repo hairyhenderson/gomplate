@@ -222,7 +222,7 @@ func (f MathFuncs) Pow(a, b any) (any, error) {
 	}
 
 	r := gmath.Pow(fa, fb)
-	if f.IsFloat(a) {
+	if f.IsFloat(a) || f.IsFloat(b) {
 		return r, nil
 	}
 

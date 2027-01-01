@@ -157,6 +157,15 @@ func TestPow(t *testing.T) {
 	actual, err = m.Pow(1.5, 2)
 	require.NoError(t, err)
 	assert.InEpsilon(t, 2.25, actual, 1e-12)
+
+	// a float exponent gives a float result, even with an integer base
+	actual, err = m.Pow(4, 0.5)
+	require.NoError(t, err)
+	assert.Equal(t, float64(2), actual)
+
+	actual, err = m.Pow(2, "-1.0")
+	require.NoError(t, err)
+	assert.Equal(t, 0.5, actual)
 }
 
 func mustSeq(t *testing.T, n ...any) []int64 {
